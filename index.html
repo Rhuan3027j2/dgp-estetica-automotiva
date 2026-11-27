@@ -62,7 +62,7 @@
 
     /* Cabeçalho Glassmorphism */
     header {
-      background: rgba(6, 8, 13, 0.82);
+      background: rgba(6, 8, 13, 0.85);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--borda);
@@ -75,36 +75,64 @@
       align-items: center;
     }
 
-    .brand {
+    .brand-btn {
+      background: none;
+      border: none;
       display: flex;
       align-items: center;
       gap: 12px;
-      text-decoration: none;
+      text-align: left;
       color: var(--texto-branco);
+      font-family: inherit;
+      cursor: pointer;
+      padding: 2px 6px 2px 2px;
+      border-radius: 50px;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .brand-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Anel estilo Story ao redor da Logo */
+    .avatar-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, var(--azul-brilho), var(--azul-dgp), var(--vermelho-destaque));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
     }
 
     .brand-avatar {
-      width: 48px;
-      height: 48px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
-      background: linear-gradient(135deg, #1e293b, var(--azul-dgp));
-      border: 2px solid var(--azul-brilho);
+      background: #0e131f;
+      border: 2px solid var(--bg-principal);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--texto-branco);
       overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
     }
 
     .brand-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .brand-info h1 {
@@ -113,15 +141,19 @@
       text-transform: uppercase;
       letter-spacing: 0.6px;
       line-height: 1.1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .brand-info span {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--azul-brilho);
       font-weight: 500;
       display: flex;
       align-items: center;
       gap: 5px;
+      margin-top: 2px;
     }
 
     .status-dot {
@@ -151,6 +183,225 @@
     .header-cta:hover {
       transform: translateY(-1px);
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+    }
+
+    /* Modal Mini-Perfil da DGP */
+    .profile-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 9, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .profile-modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .profile-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(160deg, #111827 0%, #090d16 100%);
+      border: 1px solid var(--borda-azul);
+      border-radius: 26px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.28s ease;
+    }
+
+    .profile-modal-overlay.open .profile-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--borda);
+      color: var(--texto-cinza);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .modal-close:hover {
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+
+    .modal-avatar-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--azul-brilho), var(--azul-dgp), var(--vermelho-destaque));
+      margin: 0 auto 14px;
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.35);
+    }
+
+    .modal-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0e131f;
+      border: 3px solid #090d16;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .modal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-card h3 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .profile-handle {
+      color: var(--azul-brilho);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .profile-bio {
+      font-size: 0.84rem;
+      color: var(--texto-cinza);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .profile-tag {
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #e0f2fe;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    .profile-address {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-insta-profile {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      transition: 0.2s;
+    }
+
+    .btn-insta-profile:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn-zap-profile {
+      background: var(--verde-zap);
+      color: #032210;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .btn-zap-profile:hover {
+      background: var(--verde-zap-hover);
+    }
+
+    .btn-maps-profile {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--texto-cinza);
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      border: 1px solid var(--borda);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-maps-profile:hover {
+      color: var(--texto-branco);
+      border-color: var(--azul-brilho);
     }
 
     /* Hero Section com Brilho de Estúdio */
@@ -379,7 +630,6 @@
       cursor: ew-resize;
     }
 
-    /* Camada DEPOIS (Fundo completo brilhante) */
     .ba-after {
       position: absolute;
       inset: 0;
@@ -394,7 +644,6 @@
       text-align: right;
     }
 
-    /* Camada ANTES (Recortada pelo slider) */
     .ba-before {
       position: absolute;
       inset: 0;
@@ -695,7 +944,6 @@
       margin-bottom: 10px;
     }
 
-    /* Botões visuais de seleção do Porte do Veículo */
     .vehicle-pills {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -891,21 +1139,77 @@
   <!-- Barra de progresso de leitura -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- Cabeçalho -->
+  <!-- Cabeçalho (Clique na logo abre o Mini-Perfil) -->
   <header>
-    <a href="#" class="brand">
-      <div class="brand-avatar">
-        <img src="logo.png" data-idx="1" alt="DGP Estética Automotiva" onerror="carregarLogo(this)">
+    <button type="button" class="brand-btn" onclick="abrirPerfil()" aria-label="Ver perfil da DGP Estética Automotiva">
+      <div class="avatar-ring">
+        <div class="brand-avatar">
+          <img src="logo.jpg" alt="DGP Estética Automotiva" onerror="this.style.display='none'; this.parentElement.innerHTML='DGP';">
+        </div>
       </div>
       <div class="brand-info">
-        <h1>DGP Estética</h1>
-        <span><i class="status-dot"></i> O Amante da Limpeza • Araras - SP</span>
+        <h1>
+          DGP Estética
+          <i data-lucide="badge-check" style="width:16px;height:16px;color:var(--azul-brilho);"></i>
+        </h1>
+        <span><i class="status-dot"></i> Toque para ver o perfil • Araras - SP</span>
       </div>
-    </a>
+    </button>
+
     <a href="#orcamento" class="header-cta">
       <i data-lucide="calendar-check" style="width:16px;height:16px;"></i> Agendar
     </a>
   </header>
+
+  <!-- Modal Mini-Perfil Interativo -->
+  <div class="profile-modal-overlay" id="modalPerfil" onclick="fecharPerfilFora(event)">
+    <div class="profile-card">
+      <button type="button" class="modal-close" onclick="fecharPerfil()" aria-label="Fechar perfil">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+
+      <div class="modal-avatar-ring">
+        <div class="modal-avatar">
+          <img src="logo.jpg" alt="DGP Estética Automotiva" onerror="this.style.display='none'; this.parentElement.innerHTML='DGP';">
+        </div>
+      </div>
+
+      <h3>
+        DGP Estética Automotiva
+        <i data-lucide="badge-check" style="width:18px;height:18px;color:var(--azul-brilho);"></i>
+      </h3>
+      <span class="profile-handle">@dgpesteticaautomotiva</span>
+
+      <p class="profile-bio">
+        🚘 <strong>O Amante da Limpeza</strong><br>
+        Estúdio especializado em estética e proteção automotiva de alto padrão em Araras - SP.
+      </p>
+
+      <div class="profile-tags">
+        <span class="profile-tag">✨ Lavagem Detalhada</span>
+        <span class="profile-tag">🛡️ Vitrificação</span>
+        <span class="profile-tag">🚘 Polimento</span>
+        <span class="profile-tag">🧼 Higienização Interna</span>
+      </div>
+
+      <div class="profile-address">
+        <i data-lucide="map-pin" style="width:16px;height:16px;color:var(--azul-brilho);flex-shrink:0;"></i>
+        <span>Av. Dr. Maximiliano Baruto, 938 - Jd. Abolição</span>
+      </div>
+
+      <div class="profile-actions">
+        <a href="https://instagram.com/dgpesteticaautomotiva" target="_blank" class="btn-insta-profile">
+          <i data-lucide="instagram" style="width:18px;height:18px;"></i> Seguir no Instagram
+        </a>
+        <a href="https://wa.me/5519997086878?text=Ol%C3%A1%20DGP%20Est%C3%A9tica%20Automotiva!%20Vi%20o%20perfil%20de%20voc%C3%AAs%20no%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" class="btn-zap-profile">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> Chamar no WhatsApp
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Dr.+Maximiliano+Baruto,+938+-+Jardim+Abolicao,+Araras+-+SP" target="_blank" class="btn-maps-profile">
+          <i data-lucide="navigation" style="width:15px;height:15px;"></i> Abrir Rota no Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- Hero Principal -->
   <section class="hero-section">
@@ -964,14 +1268,12 @@
     </div>
 
     <div class="ba-container" id="baContainer">
-      <!-- Camada Depois -->
       <div class="ba-after">
         <span class="ba-tag depois">Depois • Padrão DGP</span>
         <div class="ba-title">Espelhamento & Vitrificação</div>
         <div class="ba-desc">Profundidade de cor restaurada, toque liso e alta repelência contra água e raios UV.</div>
       </div>
 
-      <!-- Camada Antes -->
       <div class="ba-before" id="baBefore">
         <div class="ba-before-inner">
           <span class="ba-tag antes">Antes • Desgaste do Dia a Dia</span>
@@ -980,7 +1282,6 @@
         </div>
       </div>
 
-      <!-- Botão Central Arrastável -->
       <div class="ba-handle" id="baHandle">
         <i data-lucide="move-horizontal" style="width:20px;height:20px;"></i>
       </div>
@@ -1156,7 +1457,6 @@
     const ZAP_DGP = "5519997086878";
     let porteSelecionado = "Hatch / Compacto";
 
-    // Inicializa ícones e animações ao carregar
     document.addEventListener("DOMContentLoaded", () => {
       lucide.createIcons();
       AOS.init({
@@ -1164,6 +1464,27 @@
         once: true,
         offset: 50
       });
+    });
+
+    // Controle do Modal Mini-Perfil
+    function abrirPerfil() {
+      document.getElementById("modalPerfil").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function fecharPerfil() {
+      document.getElementById("modalPerfil").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function fecharPerfilFora(e) {
+      if (e.target.id === "modalPerfil") {
+        fecharPerfil();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fecharPerfil();
     });
 
     // Barra de progresso no topo
@@ -1174,19 +1495,7 @@
       document.getElementById("scrollProgress").style.width = progress + "%";
     });
 
-    // Carregamento inteligente da Logo
-    function carregarLogo(img) {
-      const tentativas = ['logo.png', 'logo.jpg', 'logo.jpeg', 'logo.webp', 'Logo.png', 'Logo.jpg', 'Logo.jpeg'];
-      let idx = parseInt(img.dataset.idx || '1', 10);
-      if (idx < tentativas.length) {
-        img.dataset.idx = idx + 1;
-        img.src = tentativas[idx];
-      } else {
-        img.parentElement.innerHTML = 'DGP';
-      }
-    }
-
-    // Slider Interativo Antes & Depois (Mouse e Touch)
+    // Slider Interativo Antes & Depois
     const baContainer = document.getElementById("baContainer");
     const baBefore = document.getElementById("baBefore");
     const baHandle = document.getElementById("baHandle");

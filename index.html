@@ -631,7 +631,7 @@
   <header>
     <a href="#" class="brand">
       <div class="brand-avatar">
-        <img src="logo.jpeg" alt="DGP Estética Automotiva" onerror="this.parentElement.innerHTML='DGP'">
+        <img src="logo.png" data-idx="1" alt="DGP Estética Automotiva" onerror="carregarLogo(this)">
       </div>
       <div class="brand-info">
         <h1>DGP Estética</h1>
@@ -817,6 +817,17 @@
 
   <script>
     const ZAP_DGP = "5519997086878";
+
+    function carregarLogo(img) {
+      const tentativas = ['logo.png', 'logo.jpg', 'logo.jpeg', 'logo.webp', 'Logo.png', 'Logo.jpg', 'Logo.jpeg'];
+      let idx = parseInt(img.dataset.idx || '1', 10);
+      if (idx < tentativas.length) {
+        img.dataset.idx = idx + 1;
+        img.src = tentativas[idx];
+      } else {
+        img.parentElement.innerHTML = 'DGP';
+      }
+    }
 
     function filtrarServicos(categoria, botao) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
